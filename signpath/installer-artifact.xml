@@ -1,0 +1,11 @@
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <pe-file path="Setup_PainelPizzaPrintAgent.exe"
+           product-name="PainelPizzaPrintAgent"
+           product-version="${version}"
+           file-version="${version}">
+    <authenticode-sign />
+  </pe-file>
+</artifact-configuration>

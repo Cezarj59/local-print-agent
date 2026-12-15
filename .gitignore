@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+publish-signed/
+dist/
+dist-signed/
+final/
+.vs/
+*.user
+*.log
+print-output.txt

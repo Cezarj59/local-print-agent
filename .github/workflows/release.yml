@@ -1,0 +1,126 @@
+name: Release Windows Agent
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Version without v
+        id: version
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Publish unsigned agent
+        run: >
+          dotnet publish -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=false -p:PublishTrimmed=false
+          -p:DebugType=None -p:DebugSymbols=false
+          -o publish
+
+      - name: Upload unsigned agent
+        id: upload-agent
+        uses: actions/upload-artifact@v4
+        with:
+          name: print-agent-unsigned
+          path: publish
+
+      - name: Sign agent with SignPath Foundation
+        id: sign-agent
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_AGENT_ARTIFACT_CONFIG_SLUG }}
+          github-artifact-id: ${{ steps.upload-agent.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: publish-signed
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+
+      - name: Use signed agent files
+        if: vars.SIGNPATH_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          Remove-Item publish -Recurse -Force
+          Move-Item publish-signed publish
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem 'C:\Program Files (x86)\Inno Setup*','C:\Program Files\Inno Setup*' -Filter ISCC.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found' }
+          & $iscc.FullName 'installer\PainelPizzaPrintAgent.iss'
+
+      - name: Upload unsigned installer
+        id: upload-installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: print-agent-installer-unsigned
+          path: dist/Setup_PainelPizzaPrintAgent.exe
+          archive: false
+
+      - name: Sign installer with SignPath Foundation
+        id: sign-installer
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_ARTIFACT_CONFIG_SLUG }}
+          github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist-signed
+          skip-decompress: true
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
+
+      - name: Collect final installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path final -Force | Out-Null
+          if ('${{ vars.SIGNPATH_ENABLED }}' -eq 'true') {
+            Copy-Item 'dist-signed\Setup_PainelPizzaPrintAgent.exe' 'final\Setup_PainelPizzaPrintAgent.exe'
+          } else {
+            Copy-Item 'dist\Setup_PainelPizzaPrintAgent.exe' 'final\Setup_PainelPizzaPrintAgent.exe'
+          }
+          (Get-FileHash 'final\Setup_PainelPizzaPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\SHA256.txt' -Encoding ascii
+          if (Test-Path 'publish\PainelPizzaPrintAgent.exe') {
+            (Get-FileHash 'publish\PainelPizzaPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\AGENT_SHA256.txt' -Encoding ascii
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            final/Setup_PainelPizzaPrintAgent.exe
+            final/SHA256.txt
+            final/AGENT_SHA256.txt
+          name: PainelPizza Print Agent ${{ steps.version.outputs.version }}
+          draft: false
+          prerelease: false
