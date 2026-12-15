@@ -1,0 +1,20 @@
+# Changelog
+
+## v1.1.1
+
+- optional startup with Windows controlled by the agent;
+- installer no longer forces the startup registry entry;
+- persistent device token protected with DPAPI;
+- simulation mode writing receipts to `print-output.txt`;
+- dedicated print-agent page in the PainelPizza panel;
+- installer and agent signing workflow prepared for SignPath Foundation.
+
+## v1.1.0
+
+- initial public open-source release;
+- Windows tray agent;
+- RAW ESC/POS printing;
+- REST polling and reconnect logic;
+- per-device revocable token;
+- configuration form and test print;
+- Inno Setup installer.

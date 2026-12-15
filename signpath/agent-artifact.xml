@@ -5,14 +5,12 @@
   <zip-file>
     <pe-file path="PainelPizzaPrintAgent.exe"
              product-name="PainelPizzaPrintAgent"
-             product-version="${version}"
-             file-version="${version}">
+             product-version="${version}">
       <authenticode-sign />
     </pe-file>
     <pe-file path="PainelPizzaPrintAgent.dll"
              product-name="PainelPizzaPrintAgent"
-             product-version="${version}"
-             file-version="${version}">
+             product-version="${version}">
       <authenticode-sign />
     </pe-file>
   </zip-file>

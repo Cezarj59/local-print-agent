@@ -4,8 +4,7 @@
   </parameters>
   <pe-file path="Setup_PainelPizzaPrintAgent.exe"
            product-name="PainelPizzaPrintAgent"
-           product-version="${version}"
-           file-version="${version}">
+           product-version="${version}">
     <authenticode-sign />
   </pe-file>
 </artifact-configuration>
