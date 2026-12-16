@@ -5,6 +5,7 @@ namespace PainelPizzaPrintAgent;
 
 public sealed class AgentApplicationContext : ApplicationContext
 {
+    private readonly Icon appIcon = AppIcon.Load();
     private readonly NotifyIcon tray;
     private readonly ToolStripMenuItem statusItem;
     private readonly SynchronizationContext? uiContext;
@@ -32,7 +33,7 @@ public sealed class AgentApplicationContext : ApplicationContext
 
         tray = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
+            Icon = appIcon,
             Text = "PainelPizza Print Agent",
             Visible = true,
             ContextMenuStrip = menu
@@ -94,7 +95,7 @@ public sealed class AgentApplicationContext : ApplicationContext
         }
         else
         {
-            SetStatus("Aguardando configuração", false, false);
+            SetStatus("Aguardando configuração");
         }
     }
 
@@ -107,7 +108,7 @@ public sealed class AgentApplicationContext : ApplicationContext
             {
                 client ??= new AgentApiClient(config.ApiBaseUrl, config.DeviceToken);
                 var jobs = await client.GetPendingAsync(ct);
-                SetStatus("Conectado", true, true);
+                SetStatus("Conectado");
                 failures = 0;
 
                 foreach (var job in jobs)
@@ -138,20 +139,20 @@ public sealed class AgentApplicationContext : ApplicationContext
             {
                 failures++;
                 Log.Error("Falha de comunicação com a API", ex);
-                SetStatus(failures > 2 ? "Sem conexão" : "Reconectando", false, true);
+                SetStatus(failures > 2 ? "Sem conexão" : "Reconectando");
                 var waitSeconds = Math.Min(30, Math.Max(3, failures * 3));
                 try { await Task.Delay(TimeSpan.FromSeconds(waitSeconds), ct); } catch { break; }
             }
         }
     }
 
-    private void SetStatus(string text, bool connected, bool visible)
+    private void SetStatus(string text)
     {
         uiContext?.Post(_ =>
         {
             if (exiting) return;
             statusItem.Text = text;
-            tray.Icon = connected ? SystemIcons.Application : SystemIcons.Warning;
+            tray.Icon = appIcon;
             tray.Text = Truncate($"PainelPizza - {text}", 63);
         }, null);
     }
@@ -185,6 +186,7 @@ public sealed class AgentApplicationContext : ApplicationContext
         client?.Dispose();
         tray.Visible = false;
         tray.Dispose();
+        appIcon.Dispose();
         ExitThread();
     }
 }

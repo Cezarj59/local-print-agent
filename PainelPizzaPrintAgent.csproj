@@ -11,6 +11,7 @@
     <AssemblyName>PainelPizzaPrintAgent</AssemblyName>
     <RootNamespace>PainelPizzaPrintAgent</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\painelpizza.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
 
     <AssemblyTitle>PainelPizza Print Agent</AssemblyTitle>
@@ -19,10 +20,10 @@
     <Authors>PainelPizza</Authors>
     <Copyright>Copyright © 2026 PainelPizza</Copyright>
     <Description>Agente local de impressão de pedidos do PainelPizza.</Description>
-    <Version>1.1.1</Version>
-    <AssemblyVersion>1.1.1.0</AssemblyVersion>
-    <FileVersion>1.1.1.0</FileVersion>
-    <InformationalVersion>1.1.1</InformationalVersion>
+    <Version>1.2.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <InformationalVersion>1.2.0</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
     <PublishSingleFile>false</PublishSingleFile>
@@ -30,6 +31,10 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\painelpizza.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />

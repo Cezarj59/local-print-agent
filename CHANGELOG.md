@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- modern configuration window with PainelPizza brand;
+- custom multi-size application, tray and installer icon;
+- improved startup option and token UX;
+- public repository and SignPath signing workflow.
+
 ## v1.1.1
 
 - optional startup with Windows controlled by the agent;

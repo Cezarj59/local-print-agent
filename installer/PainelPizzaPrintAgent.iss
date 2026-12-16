@@ -3,7 +3,7 @@
 ;   iscc PainelPizzaPrintAgent.iss
 
 #define MyAppName "PainelPizza Print Agent"
-#define MyAppVersion "1.1.1"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "PainelPizza"
 #define MyAppExeName "PainelPizzaPrintAgent.exe"
 
@@ -11,6 +11,7 @@
 AppId={{5A3E6C2E-7A5D-4B5A-9E37-6F6C2A9B1D11}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+SetupIconFile=..\Assets\painelpizza.ico
 AppPublisher={#MyAppPublisher}
 DefaultDirName={localappdata}\Programs\PainelPizzaPrintAgent
 DefaultGroupName={#MyAppName}
