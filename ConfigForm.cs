@@ -170,11 +170,18 @@ public sealed class ConfigForm : Form
             CornerRadius = 15,
             TabStop = false
         };
-        close.Click += (_, _) => Close();
+        close.Click += (_, _) =>
+        {
+            DialogResult = DialogResult.Cancel;
+            Close();
+        };
         header.Controls.Add(close);
 
         AttachDrag(header);
-        foreach (Control control in header.Controls) AttachDrag(control);
+        foreach (Control control in header.Controls)
+        {
+            if (control != close) AttachDrag(control);
+        }
 
         Controls.Add(new Label
         {

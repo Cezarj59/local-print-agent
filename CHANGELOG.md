@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.2
+
+- fixed the close button action;
+- close button no longer shares the header drag handler;
+- tray exit command renamed to Encerrar agente.
+
+
 ## v1.3.1
 
 - fixed black corners on input panels;

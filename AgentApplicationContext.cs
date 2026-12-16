@@ -35,7 +35,7 @@ public sealed class AgentApplicationContext : ApplicationContext
         menu.Items.Add("Imprimir teste", null, (_, _) => TestPrint());
         menu.Items.Add("Abrir pasta do agente", null, (_, _) => OpenFolder());
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("Sair", null, (_, _) => ExitAgent());
+        menu.Items.Add("Encerrar agente", null, (_, _) => ExitAgent());
 
         tray = new NotifyIcon
         {
