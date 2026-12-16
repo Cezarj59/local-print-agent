@@ -1,4 +1,3 @@
-using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Reflection;
 
@@ -10,20 +9,20 @@ public sealed class ConfigForm : Form
 
     private readonly TextBox apiUrl = new()
     {
-        BorderStyle = BorderStyle.None,
+        BorderStyle = BorderStyle.FixedSingle,
         Font = new Font("Segoe UI", 9.5F),
         PlaceholderText = "https://api.exemplo.com/api",
-        AutoSize = false,
-        Height = 24
+        BackColor = Color.White,
+        ForeColor = Palette.Ink
     };
     private readonly TextBox token = new()
     {
-        BorderStyle = BorderStyle.None,
+        BorderStyle = BorderStyle.FixedSingle,
         Font = new Font("Segoe UI", 9.5F),
         PlaceholderText = "Cole o token gerado no painel",
         UseSystemPasswordChar = true,
-        AutoSize = false,
-        Height = 24
+        BackColor = Color.White,
+        ForeColor = Palette.Ink
     };
     private readonly ComboBox printer = new()
     {
@@ -31,7 +30,8 @@ public sealed class ConfigForm : Form
         FlatStyle = FlatStyle.Flat,
         DropDownStyle = ComboBoxStyle.DropDownList,
         IntegralHeight = false,
-        Height = 30
+        BackColor = Color.White,
+        ForeColor = Palette.Ink
     };
     private readonly ComboBox paper = new()
     {
@@ -39,7 +39,8 @@ public sealed class ConfigForm : Form
         FlatStyle = FlatStyle.Flat,
         DropDownStyle = ComboBoxStyle.DropDownList,
         IntegralHeight = false,
-        Height = 30
+        BackColor = Color.White,
+        ForeColor = Palette.Ink
     };
     private readonly CheckBox startup = new()
     {
@@ -47,27 +48,26 @@ public sealed class ConfigForm : Form
         AutoSize = true,
         Font = new Font("Segoe UI", 9F),
         ForeColor = Palette.Ink,
+        BackColor = Color.White,
         FlatStyle = FlatStyle.Flat,
-        BackColor = Color.Transparent,
         Cursor = Cursors.Hand
     };
 
     public ConfigForm(AgentConfig config)
     {
         Result = config;
-
         Text = "Local Print Agent — Configuração";
-        FormBorderStyle = FormBorderStyle.None;
+        FormBorderStyle = FormBorderStyle.FixedDialog;
         StartPosition = FormStartPosition.CenterScreen;
+        MaximizeBox = false;
+        MinimizeBox = false;
         ShowInTaskbar = true;
-        KeyPreview = true;
-        DoubleBuffered = true;
+        AcceptButton = null;
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoScaleDimensions = new SizeF(96F, 96F);
-        ClientSize = new Size(640, 648);
+        ClientSize = new Size(620, 596);
         BackColor = Palette.Cream;
         Icon = AppIcon.Load(32);
-        HandleCreated += (_, _) => ApplyRoundedShape();
 
         apiUrl.Text = config.ApiBaseUrl;
         token.Text = config.DeviceToken;
@@ -91,38 +91,30 @@ public sealed class ConfigForm : Form
         BuildUi();
     }
 
-    protected override CreateParams CreateParams
-    {
-        get
-        {
-            var cp = base.CreateParams;
-            cp.ClassStyle |= 0x20000; // CS_DROPSHADOW
-            return cp;
-        }
-    }
-
     private void BuildUi()
     {
-        var header = new HeaderPanel { Location = new Point(0, 0), Size = new Size(Width, 112) };
+        var header = new Panel
+        {
+            Location = new Point(0, 0),
+            Size = new Size(ClientSize.Width, 96),
+            BackColor = Palette.Navy
+        };
         Controls.Add(header);
 
-        var tile = new ModernPanel
+        var tile = new Panel
         {
-            Location = new Point(28, 25),
-            Size = new Size(62, 62),
-            FillColor = Color.White,
-            BorderColor = Color.Transparent,
-            BorderWidth = 0,
-            CornerRadius = 17
+            Location = new Point(24, 21),
+            Size = new Size(54, 54),
+            BackColor = Color.White
         };
         using (var icon = AppIcon.Load(64))
         {
             tile.Controls.Add(new PictureBox
             {
-                Image = new Bitmap(icon.ToBitmap(), new Size(46, 46)),
-                Size = new Size(46, 46),
-                Location = new Point(8, 8),
-                BackColor = Color.Transparent,
+                Image = new Bitmap(icon.ToBitmap(), new Size(40, 40)),
+                Size = new Size(40, 40),
+                Location = new Point(7, 7),
+                BackColor = Color.White,
                 SizeMode = PictureBoxSizeMode.Zoom
             });
         }
@@ -133,111 +125,78 @@ public sealed class ConfigForm : Form
             Text = "IMPRESSÃO LOCAL",
             Font = new Font("Segoe UI", 7F, FontStyle.Bold),
             ForeColor = Color.FromArgb(251, 146, 60),
-            BackColor = Color.Transparent,
+            BackColor = Palette.Navy,
             AutoSize = true,
-            Location = new Point(106, 23)
+            Location = new Point(92, 19)
         });
         header.Controls.Add(new Label
         {
             Text = "Agente de impressão local",
-            Font = new Font("Segoe UI", 15.5F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 15F, FontStyle.Bold),
             ForeColor = Color.White,
-            BackColor = Color.Transparent,
+            BackColor = Palette.Navy,
             AutoSize = true,
-            Location = new Point(104, 40)
+            Location = new Point(90, 34)
         });
         header.Controls.Add(new Label
         {
             Text = "Configuração deste computador",
             Font = new Font("Segoe UI", 8.5F),
             ForeColor = Color.FromArgb(203, 213, 225),
-            BackColor = Color.Transparent,
+            BackColor = Palette.Navy,
             AutoSize = true,
-            Location = new Point(106, 73)
+            Location = new Point(92, 68)
         });
-
-        var close = new ModernButton
-        {
-            Text = "×",
-            Font = new Font("Segoe UI", 16F, FontStyle.Regular),
-            Location = new Point(590, 22),
-            Size = new Size(30, 30),
-            FillColor = Color.FromArgb(19, 45, 61),
-            HoverColor = Color.FromArgb(42, 79, 99),
-            PressedColor = Color.FromArgb(12, 30, 42),
-            SurfaceColor = Palette.Navy,
-            TextColor = Color.White,
-            CornerRadius = 15,
-            TabStop = false
-        };
-        close.Click += (_, _) =>
-        {
-            DialogResult = DialogResult.Cancel;
-            Close();
-        };
-        header.Controls.Add(close);
-
-        AttachDrag(header);
-        foreach (Control control in header.Controls)
-        {
-            if (control != close) AttachDrag(control);
-        }
 
         Controls.Add(new Label
         {
             Text = "Conexão com o seu sistema",
-            Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 10F, FontStyle.Bold),
             ForeColor = Palette.Ink,
-            BackColor = Color.Transparent,
+            BackColor = Palette.Cream,
             AutoSize = true,
-            Location = new Point(32, 128)
+            Location = new Point(28, 112)
         });
         Controls.Add(new Label
         {
             Text = "A URL e o token vêm do painel do seu sistema. O agente imprime somente os pedidos desta pizzaria.",
             Font = new Font("Segoe UI", 8.2F),
             ForeColor = Palette.Muted,
-            BackColor = Color.Transparent,
+            BackColor = Palette.Cream,
             AutoSize = true,
-            Location = new Point(32, 152)
+            Location = new Point(28, 136)
         });
 
-        var card = new ModernPanel
+        var card = new Panel
         {
-            Location = new Point(28, 178),
-            Size = new Size(584, 360),
-            FillColor = Palette.Card,
-            BorderColor = Palette.Border,
-            CornerRadius = 18
+            Location = new Point(24, 164),
+            Size = new Size(572, 334),
+            BackColor = Color.White,
+            BorderStyle = BorderStyle.FixedSingle
         };
         Controls.Add(card);
 
-        AddLabel(card, "URL da API", 24, 22);
-        card.Controls.Add(MakeInput(apiUrl, 24, 46, 536, 44));
+        AddLabel(card, "URL da API", 20, 18);
+        apiUrl.Location = new Point(20, 40);
+        apiUrl.Size = new Size(530, 28);
+        apiUrl.TabIndex = 0;
+        card.Controls.Add(apiUrl);
 
-        AddLabel(card, "Token do agente", 24, 104);
-        var tokenInput = MakeInput(token, 24, 126, 536, 44);
-        card.Controls.Add(tokenInput);
-
-        card.Controls.Add(new Label
-        {
-            Text = "O token não expira. Gere outro só se revogar ou perder.",
-            Font = new Font("Segoe UI", 7.8F),
-            ForeColor = Palette.Muted,
-            BackColor = Color.Transparent,
-            AutoSize = true,
-            Location = new Point(26, 177)
-        });
+        AddLabel(card, "Token do agente", 20, 82);
+        token.Location = new Point(20, 104);
+        token.Size = new Size(420, 28);
+        token.TabIndex = 1;
+        card.Controls.Add(token);
 
         var showToken = new LinkLabel
         {
             Text = "Mostrar",
-            Font = new Font("Segoe UI", 7.8F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 8F, FontStyle.Bold),
             LinkColor = Palette.Accent,
             ActiveLinkColor = Palette.AccentDark,
-            BackColor = Color.Transparent,
+            BackColor = Color.White,
             AutoSize = true,
-            Location = new Point(536, 177),
+            Location = new Point(510, 109),
             LinkBehavior = LinkBehavior.HoverUnderline
         };
         showToken.Click += (_, _) =>
@@ -247,76 +206,105 @@ public sealed class ConfigForm : Form
         };
         card.Controls.Add(showToken);
 
-        AddLabel(card, "Impressora térmica", 24, 204);
-        card.Controls.Add(MakeInput(printer, 24, 226, 336, 42));
+        card.Controls.Add(new Label
+        {
+            Text = "O token não expira. Gere outro só se revogar ou perder.",
+            Font = new Font("Segoe UI", 8F),
+            ForeColor = Palette.Muted,
+            BackColor = Color.White,
+            AutoSize = true,
+            Location = new Point(22, 139)
+        });
 
-        AddLabel(card, "Papel", 392, 204);
-        card.Controls.Add(MakeInput(paper, 392, 226, 168, 42));
+        AddLabel(card, "Impressora térmica", 20, 170);
+        printer.Location = new Point(20, 192);
+        printer.Size = new Size(336, 28);
+        printer.TabIndex = 2;
+        card.Controls.Add(printer);
 
-        startup.Location = new Point(24, 286);
-        startup.TabIndex = 5;
+        AddLabel(card, "Papel", 380, 170);
+        paper.Location = new Point(380, 192);
+        paper.Size = new Size(170, 28);
+        paper.TabIndex = 3;
+        card.Controls.Add(paper);
+
+        startup.Location = new Point(20, 242);
+        startup.TabIndex = 4;
         card.Controls.Add(startup);
         card.Controls.Add(new Label
         {
             Text = "Abre junto com o Windows e fica disponível na bandeja.",
-            Font = new Font("Segoe UI", 7.8F),
+            Font = new Font("Segoe UI", 8F),
             ForeColor = Palette.Muted,
-            BackColor = Color.Transparent,
+            BackColor = Color.White,
             AutoSize = true,
-            Location = new Point(42, 307)
+            Location = new Point(38, 263)
         });
-
         card.Controls.Add(new Label
         {
             Text = "Token protegido pelo Windows · conexão HTTPS · um token por computador",
-            Font = new Font("Segoe UI", 7.8F),
+            Font = new Font("Segoe UI", 8F),
             ForeColor = Palette.Muted,
-            BackColor = Color.Transparent,
+            BackColor = Color.White,
             AutoSize = true,
-            Location = new Point(24, 331)
+            Location = new Point(20, 290)
+        });
+        card.Controls.Add(new Label
+        {
+            Text = "O agente continua ativo na bandeja; use “Encerrar agente” para sair.",
+            Font = new Font("Segoe UI", 8F),
+            ForeColor = Palette.Muted,
+            BackColor = Color.White,
+            AutoSize = true,
+            Location = new Point(20, 310)
         });
 
-        var test = new ModernButton
+        var test = new Button
         {
             Text = "Testar impressão",
-            Location = new Point(32, 554),
-            Size = new Size(160, 42),
-            FillColor = Palette.AccentSoft,
-            HoverColor = Color.FromArgb(254, 232, 211),
-            PressedColor = Color.FromArgb(253, 215, 181),
-            TextColor = Palette.AccentDark,
-            BorderColor = Color.FromArgb(232, 211, 186),
-            SurfaceColor = Palette.Cream,
-            CornerRadius = 11,
-            TabIndex = 6
+            Location = new Point(28, 514),
+            Size = new Size(160, 40),
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            BackColor = Color.FromArgb(255, 247, 237),
+            ForeColor = Palette.AccentDark,
+            FlatStyle = FlatStyle.Flat,
+            Cursor = Cursors.Hand,
+            TabIndex = 5
         };
+        test.FlatAppearance.BorderColor = Color.FromArgb(232, 211, 186);
+        test.FlatAppearance.BorderSize = 1;
         test.Click += (_, _) => TestPrint();
         Controls.Add(test);
 
-        var cancel = new ModernButton
+        var cancel = new Button
         {
             Text = "Cancelar",
-            Location = new Point(360, 554),
-            Size = new Size(92, 42),
-            FillColor = Color.FromArgb(243, 237, 229),
-            HoverColor = Color.FromArgb(233, 223, 211),
-            PressedColor = Color.FromArgb(222, 208, 192),
-            TextColor = Color.FromArgb(68, 64, 60),
-            SurfaceColor = Palette.Cream,
-            CornerRadius = 11,
+            Location = new Point(354, 514),
+            Size = new Size(90, 40),
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            BackColor = Color.FromArgb(243, 237, 229),
+            ForeColor = Color.FromArgb(68, 64, 60),
+            FlatStyle = FlatStyle.Flat,
+            Cursor = Cursors.Hand,
             DialogResult = DialogResult.Cancel,
-            TabIndex = 7
+            TabIndex = 6
         };
+        cancel.FlatAppearance.BorderSize = 0;
         Controls.Add(cancel);
 
-        var save = new ModernButton
+        var save = new Button
         {
             Text = "Salvar e conectar",
-            Location = new Point(464, 554),
-            Size = new Size(144, 42),
-            SurfaceColor = Palette.Cream,
-            TabIndex = 4
+            Location = new Point(454, 514),
+            Size = new Size(138, 40),
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            BackColor = Palette.Accent,
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Cursor = Cursors.Hand,
+            TabIndex = 7
         };
+        save.FlatAppearance.BorderSize = 0;
         save.Click += (_, _) => Save();
         Controls.Add(save);
 
@@ -326,38 +314,15 @@ public sealed class ConfigForm : Form
         Controls.Add(new Label
         {
             Text = $"Configuração local · agente v{version}",
-            Font = new Font("Segoe UI", 7.6F),
+            Font = new Font("Segoe UI", 8F),
             ForeColor = Color.FromArgb(134, 123, 112),
-            BackColor = Color.Transparent,
+            BackColor = Palette.Cream,
             AutoSize = true,
-            Location = new Point(32, 611)
+            Location = new Point(28, 568)
         });
-
         AcceptButton = save;
         CancelButton = cancel;
-        KeyDown += (_, e) =>
-        {
-            if (e.KeyCode == Keys.Escape)
-            {
-                DialogResult = DialogResult.Cancel;
-                Close();
-            }
-        };
         Shown += (_, _) => token.Focus();
-
-        // Mantém a borda do campo com foco em destaque.
-        AttachFocus(tokenInput, token);
-        AttachFocus(card.Controls.OfType<ModernPanel>().FirstOrDefault(p => p.Controls.Contains(apiUrl))!, apiUrl);
-        AttachFocus(card.Controls.OfType<ModernPanel>().FirstOrDefault(p => p.Controls.Contains(printer))!, printer);
-        AttachFocus(card.Controls.OfType<ModernPanel>().FirstOrDefault(p => p.Controls.Contains(paper))!, paper);
-    }
-
-    private void AttachDrag(Control control)
-    {
-        control.MouseDown += (_, e) =>
-        {
-            if (e.Button == MouseButtons.Left) AppWindow.Drag(this);
-        };
     }
 
     private static void AddLabel(Control parent, string text, int x, int y)
@@ -367,34 +332,10 @@ public sealed class ConfigForm : Form
             Text = text,
             Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
             ForeColor = Color.FromArgb(68, 64, 60),
-            BackColor = Color.Transparent,
+            BackColor = Color.White,
             AutoSize = true,
             Location = new Point(x, y)
         });
-    }
-
-    private static void AttachFocus(ModernPanel panel, Control control)
-    {
-        control.Enter += (_, _) => { panel.BorderColor = Color.FromArgb(251, 146, 60); panel.Invalidate(); };
-        control.Leave += (_, _) => { panel.BorderColor = Palette.Border; panel.Invalidate(); };
-    }
-
-    private static ModernPanel MakeInput(Control control, int x, int y, int width, int height)
-    {
-        var panel = new ModernPanel
-        {
-            Location = new Point(x, y),
-            Size = new Size(width, height),
-            FillColor = Color.White,
-            BorderColor = Palette.Border,
-            CornerRadius = 10,
-            Padding = new Padding(12, 0, 12, 0)
-        };
-        control.Location = new Point(12, Math.Max(4, (height - control.Height) / 2));
-        control.Width = width - 24;
-        control.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
-        panel.Controls.Add(control);
-        return panel;
     }
 
     private void TestPrint()
@@ -445,32 +386,5 @@ public sealed class ConfigForm : Form
         };
         DialogResult = DialogResult.OK;
         Close();
-    }
-
-    private void ApplyRoundedShape()
-    {
-        if (!IsHandleCreated || WindowState == FormWindowState.Minimized) return;
-        var scale = DeviceDpi / 96F;
-        using var path = RoundRect.Create(new RectangleF(0, 0, Width, Height), 22F * scale);
-        var old = Region;
-        Region = new Region(path);
-        old?.Dispose();
-        Invalidate();
-    }
-
-    protected override void OnResize(EventArgs e)
-    {
-        base.OnResize(e);
-        if (IsHandleCreated && WindowState != FormWindowState.Minimized) ApplyRoundedShape();
-    }
-
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        base.OnPaint(e);
-        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        var scale = DeviceDpi / 96F;
-        using var path = RoundRect.Create(new RectangleF(0.5F, 0.5F, Width - 1F, Height - 1F), 22F * scale);
-        using var pen = new Pen(Color.FromArgb(226, 214, 199), 1F);
-        e.Graphics.DrawPath(pen, path);
     }
 }
