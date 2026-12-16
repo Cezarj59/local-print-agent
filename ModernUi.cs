@@ -45,6 +45,7 @@ internal sealed class ModernPanel : Panel
     public Color BorderColor { get; set; } = Palette.BorderSoft;
     public float BorderWidth { get; set; } = 1F;
     public int CornerRadius { get; set; } = 14;
+    public Color SurfaceColor { get; set; } = Color.Transparent;
 
     public ModernPanel()
     {
@@ -56,9 +57,14 @@ internal sealed class ModernPanel : Panel
 
     protected override void OnPaintBackground(PaintEventArgs e)
     {
-        if (Parent is not null && Parent.BackColor != Color.Transparent)
+        var color = SurfaceColor;
+        if (color == Color.Transparent && Parent is ModernPanel parentPanel)
+            color = parentPanel.FillColor;
+        else if (color == Color.Transparent && Parent is not null)
+            color = Parent.BackColor;
+        if (color != Color.Transparent)
         {
-            using var brush = new SolidBrush(Parent.BackColor);
+            using var brush = new SolidBrush(color);
             e.Graphics.FillRectangle(brush, ClientRectangle);
         }
     }
@@ -83,7 +89,12 @@ internal sealed class ModernButton : Button
     public Color FillColor { get; set; } = Palette.Accent;
     public Color HoverColor { get; set; } = Palette.AccentDark;
     public Color PressedColor { get; set; } = Color.FromArgb(154, 52, 18);
-    public Color SurfaceColor { get; set; } = Palette.Cream;
+    private Color surfaceColor = Palette.Cream;
+    public Color SurfaceColor
+    {
+        get => surfaceColor;
+        set { surfaceColor = value; BackColor = value; Invalidate(); }
+    }
     public Color TextColor { get; set; } = Color.White;
     public Color BorderColor { get; set; } = Color.Transparent;
     public Color DisabledFill { get; set; } = Color.FromArgb(220, 210, 198);
@@ -98,7 +109,7 @@ internal sealed class ModernButton : Button
                  ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
         FlatStyle = FlatStyle.Flat;
         FlatAppearance.BorderSize = 0;
-        BackColor = Color.Transparent;
+        BackColor = Palette.Cream;
         ForeColor = TextColor;
         Cursor = Cursors.Hand;
         Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);

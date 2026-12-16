@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1
+
+- fixed black corners on input panels;
+- fixed white square behind the close button;
+- ensured controls paint their own surface color.
+
+
 ## v1.3.0
 
 - renamed the project to Local Print Agent;
