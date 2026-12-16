@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.1
+
+- uninstaller now stops LocalPrintAgent and legacy agent processes before deleting files;
+- avoids the Windows restart prompt after uninstall;
+- no visual changes from 1.4.0.
+
+
 ## v1.4.0
 
 - stable native Windows controls for the configuration window;
