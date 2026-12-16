@@ -3,7 +3,7 @@
 ;   iscc Setup_LocalPrintAgent.iss
 
 #define MyAppName "Local Print Agent"
-#define MyAppVersion "1.3.2"
+#define MyAppVersion "1.4.0"
 #define MyAppPublisher "Local Print Agent contributors"
 #define MyAppExeName "LocalPrintAgent.exe"
 
@@ -23,7 +23,7 @@ SetupIconFile=..\Assets\localprint-agent.ico
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-CloseApplications=yes
+CloseApplications=no
 RestartApplications=no
 UninstallDisplayIcon={app}\{#MyAppExeName}
 ArchitecturesAllowed=x64compatible
@@ -51,10 +51,11 @@ Type: filesandordirs; Name: "{localappdata}\LocalPrintAgent"
 
 [Code]
 // Migra a configuração e o token da versão anterior, sem precisar gerar outro token.
-procedure StopLegacyAgent();
+procedure StopAgents();
 var
   ResultCode: Integer;
 begin
+  Exec('taskkill.exe', '/IM LocalPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec('taskkill.exe', '/IM PainelPizzaPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
@@ -75,7 +76,7 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssInstall then
   begin
-    StopLegacyAgent();
+    StopAgents();
     MigrateLegacyConfig();
   end;
 end;

@@ -116,7 +116,7 @@ iscc .\installer\Setup_LocalPrintAgent.iss
 
 Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 
-Public releases are built on GitHub Actions and signed through the SignPath Foundation flow for eligible open-source projects. The certificate is issued to SignPath Foundation, not to a commercial vendor. The application is pending approval; current releases remain unsigned until that approval.
+Public releases are built on GitHub Actions. The project applied to SignPath Foundation in December 2026, but the application was not approved at that time because the project is early-stage and still building public adoption. The project may reapply when it has broader community use and references. Current releases are unsigned.
 
 See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 

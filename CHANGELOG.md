@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.4.0
+
+- stable native Windows controls for the configuration window;
+- removed the custom-painted rounded surfaces that caused corner artifacts;
+- native window close button;
+- installer stops running agent processes automatically instead of asking the user to close applications;
+- clearer notice that the agent remains active in the tray;
+- current releases remain unsigned; SignPath Foundation application was not approved at this stage.
+
 ## v1.3.2
 
 - fixed the close button action;
