@@ -1,76 +1,96 @@
-# PainelPizza Print Agent
+# Local Print Agent
 
-Agente local de impressÃ£o para Windows, feito para consultar a fila de impressÃ£o do PainelPizza com um token de dispositivo e enviar cupons em **RAW ESC/POS** para impressoras tÃ©rmicas.
+Open-source Windows agent that polls a print-queue REST API, formats receipts and prints them to a local thermal printer using ESC/POS.
 
-Este repositÃ³rio contÃ©m somente o agente de impressÃ£o. O backend, o painel web, o banco de dados e as regras comerciais do PainelPizza continuam proprietÃ¡rios e nÃ£o fazem parte deste projeto.
+This repository contains only the desktop agent. The server, print-queue backend, authentication service and printer provisioning remain outside this project.
 
-## Download
+## Features
 
-[Ãšltima release pÃºblica](https://github.com/Cezarj59/painelpizza-print-agent/releases/latest)
+- runs in the Windows notification area;
+- configurable API URL, device token, printer and paper width;
+- device token protected with Windows DPAPI;
+- raw ESC/POS printing through `winspool.Drv`;
+- simulation mode that writes receipts to a text file;
+- polling with reconnect and backoff;
+- optional start with Windows, controlled by the user;
+- one revocable token per computer;
+- local logs.
 
-As versÃµes atuais sÃ£o assinadas pelo SignPath Foundation quando o fluxo de assinatura estÃ¡ habilitado. O instalador tambÃ©m pode ser baixado pela pÃ¡gina **Agente de impressÃ£o** do PainelPizza.
-
-![Configuração do agente](docs/agent-config.png)
-
-## Recursos
-
-- execuÃ§Ã£o em segundo plano na bandeja do Windows;
-- configuraÃ§Ã£o de URL da API, token e impressora;
-- token protegido com DPAPI no usuÃ¡rio do Windows;
-- impressÃ£o RAW ESC/POS via `winspool.Drv`;
-- modo `SimulaÃ§Ã£o (gravar arquivo)` para testar sem impressora;
-- reconexÃ£o automÃ¡tica;
-- inÃ­cio com o Windows opcional;
-- um token por computador, revogÃ¡vel no painel;
-- logs locais.
-
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64;
-- impressora tÃ©rmica compatÃ­vel com ESC/POS, quando nÃ£o estiver em modo simulaÃ§Ã£o;
-- token gerado no painel do PainelPizza em **Admin â†’ Agente de impressÃ£o**.
+- a thermal printer compatible with ESC/POS (or simulation mode);
+- an API URL and a device token issued by your print-queue server.
 
-A versÃ£o publicada Ã© self-contained e nÃ£o exige instalar o .NET 8 na pizzaria.
+The published build is self-contained and does not require installing .NET 8.
 
-## InstalaÃ§Ã£o
+## API contract
 
-1. Gere um token no painel do PainelPizza.
-2. Baixe `Setup_PainelPizzaPrintAgent.exe`.
-3. Execute o instalador.
-4. Na primeira execuÃ§Ã£o, informe:
-   - URL da API: `https://painelpizza.com.br/api`;
-   - token do agente;
-   - impressora instalada no Windows ou **SimulaÃ§Ã£o (gravar arquivo)**;
-   - largura do papel: 80 mm ou 58 mm.
-5. Use **Imprimir teste**.
-6. Salve.
+The agent uses the following REST endpoints:
 
-O agente usa a opÃ§Ã£o **Iniciar com o Windows** da prÃ³pria configuraÃ§Ã£o. O instalador nÃ£o forÃ§a a inicializaÃ§Ã£o automÃ¡tica.
-
-## Token
-
-O token Ã© persistente. NÃ£o Ã© necessÃ¡rio gerar um novo a cada inicializaÃ§Ã£o.
-
-Gere outro somente se:
-
-- o token anterior for revogado no painel;
-- o arquivo de configuraÃ§Ã£o for perdido;
-- o computador for reinstalado.
-
-Cada computador pode ter seu prÃ³prio token. O token Ã© isolado por pizzaria no servidor do PainelPizza.
-
-## SimulaÃ§Ã£o
-
-Sem impressora, escolha:
-
-```text
-SimulaÃ§Ã£o (gravar arquivo)
+```http
+GET {apiBaseUrl}/v1/agent/print/jobs
+Authorization: Bearer <device-token>
 ```
 
-Cada cupom Ã© anexado em:
+```http
+PATCH {apiBaseUrl}/v1/agent/print/jobs/{id}/printed
+PATCH {apiBaseUrl}/v1/agent/print/jobs/{id}/failed
+Authorization: Bearer <device-token>
+```
+
+A job returned by `GET` has this shape:
+
+```json
+{
+  "id": "job-id",
+  "type": "ORDER",
+  "payload": {
+    "orderNumber": 123,
+    "customerName": "Cliente",
+    "customerPhone": "11999999999",
+    "fulfillmentType": "DELIVERY",
+    "address": "Rua Exemplo, 100",
+    "notes": "Sem cebola",
+    "totalCents": 8990,
+    "items": [
+      { "quantity": 1, "name": "Pizza Calabresa", "notes": "Bem assada" }
+    ]
+  }
+}
+```
+
+`type` can be `ORDER` or `TEST`. The device token identifies the tenant and printer on the server. The agent never stores an administrator password.
+
+## Install
+
+1. Get an API URL and a device token from your server.
+2. Download the latest installer from the releases page.
+3. Run the installer.
+4. Open the agent from the notification area.
+5. Configure API URL, token, printer and paper width.
+6. Run Test print and save.
+
+The token is stored in:
 
 ```text
-%LocalAppData%\PainelPizzaPrintAgent\print-output.txt
+%LocalAppData%\LocalPrintAgent\config.json
+```
+
+It is protected with Windows DPAPI for the current user. The token does not expire automatically and does not need to be regenerated on every start.
+
+## Simulation mode
+
+Choose:
+
+```text
+Simulação (gravar arquivo)
+```
+
+Simulated receipts are appended to:
+
+```text
+%LocalAppData%\LocalPrintAgent\print-output.txt
 ```
 
 ## Build
@@ -86,22 +106,22 @@ dotnet publish -c Release -r win-x64 --self-contained true `
   -o .\publish
 ```
 
-Instalador:
+Installer:
 
 ```powershell
-iscc .\installer\PainelPizzaPrintAgent.iss
+iscc .\installer\Setup_LocalPrintAgent.iss
 ```
 
-## Assinatura de cÃ³digo
+## Code signing
 
-As releases pÃºblicas sÃ£o assinadas pelo fluxo do **SignPath Foundation** para projetos open source. O certificado Ã© emitido em nome da SignPath Foundation, nÃ£o em nome da PainelPizza.
+Public releases are signed through the SignPath Foundation flow for eligible open-source projects. The certificate is issued to SignPath Foundation, not to a commercial vendor.
 
-Veja [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) e [docs/SIGNPATH_APPLICATION.md](docs/SIGNPATH_APPLICATION.md).
+See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
-## LicenÃ§a
+## License
 
-MIT. Veja [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
-## SeguranÃ§a
+## Security and privacy
 
-Veja [SECURITY.md](SECURITY.md) e [PRIVACY.md](PRIVACY.md).
+See [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md).

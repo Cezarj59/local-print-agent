@@ -1,11 +1,11 @@
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 internal static class Program
 {
     [STAThread]
     private static void Main()
     {
-        using var mutex = new Mutex(initiallyOwned: true, "PainelPizzaPrintAgent.SingleInstance", out var createdNew);
+        using var mutex = new Mutex(initiallyOwned: true, "LocalPrintAgent.SingleInstance", out var createdNew);
         if (!createdNew) return;
 
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);

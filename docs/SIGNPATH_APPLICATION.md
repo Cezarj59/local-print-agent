@@ -1,14 +1,14 @@
 # Applying for SignPath Foundation
 
-This repository contains only the open-source Windows print agent. The PainelPizza backend and web panel stay private.
+This repository contains only the open-source Windows print agent. The print-queue backend and web panel stay outside this project.
 
 ## Before applying
 
-1. Create a public GitHub repository, for example `painelpizza-print-agent`.
-2. Push this directory to `main`.
+1. Rename the public GitHub repository to `local-print-agent`.
+2. Push the generic source to `main`.
 3. Confirm the license is an OSI license. This repository uses MIT.
-4. Create a public release or tag, for example `v1.2.2`.
-5. Make sure the README explains what the agent does and how to build it.
+4. Create a public release or tag, for example `v1.3.0`.
+5. Make sure the README explains what the agent does, the API contract and how to build it.
 6. Keep `CODE_SIGNING_POLICY.md` linked from the README.
 7. Do not include application secrets, private keys, `.env`, backend code or proprietary libraries.
 
@@ -30,8 +30,8 @@ Apply at <https://signpath.org/apply> and provide:
 - download page/README;
 - code signing policy;
 - maintainer and approver roles;
-- privacy policy if applicable;
-- explanation that the agent only sends print jobs to a local printer and talks to the PainelPizza API with a per-device token.
+- privacy policy;
+- explanation that the agent is a generic ESC/POS client that sends print jobs to a configured API and local printer using a per-device token.
 
 ## After approval
 
@@ -64,8 +64,8 @@ SIGNPATH_API_TOKEN=<token for a SignPath user with submitter permission>
 Then push a tag:
 
 ```powershell
-git tag v1.2.2
-git push origin v1.2.2
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
 The workflow builds the agent, signs it, builds the Inno Setup installer from the signed agent, signs the installer, and publishes both hashes in the GitHub Release.
@@ -73,10 +73,10 @@ The workflow builds the agent, signs it, builds the Inno Setup installer from th
 ## Verification
 
 ```powershell
-Get-AuthenticodeSignature .\PainelPizzaPrintAgent.exe
-Get-AuthenticodeSignature .\Setup_PainelPizzaPrintAgent.exe
+Get-AuthenticodeSignature .\LocalPrintAgent.exe
+Get-AuthenticodeSignature .\Setup_LocalPrintAgent.exe
 ```
 
 Expected signer: `SignPath Foundation`.
 
-The certificate is issued to SignPath Foundation, not PainelPizza. If the release needs to show PainelPizza as publisher, a paid OV/EV certificate is required.
+The certificate is issued to SignPath Foundation, not to a commercial vendor. If the release needs to show your company as publisher, a paid OV/EV certificate is required.

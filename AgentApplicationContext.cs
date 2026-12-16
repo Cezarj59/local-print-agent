@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Win32;
 
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 public sealed class AgentApplicationContext : ApplicationContext
 {
@@ -40,7 +40,7 @@ public sealed class AgentApplicationContext : ApplicationContext
         tray = new NotifyIcon
         {
             Icon = appIcon,
-            Text = "PainelPizza Print Agent",
+            Text = "Local Print Agent",
             Visible = true,
             ContextMenuStrip = menu
         };
@@ -71,7 +71,7 @@ public sealed class AgentApplicationContext : ApplicationContext
             if (string.IsNullOrWhiteSpace(config.PrinterName))
                 throw new InvalidOperationException("Escolha uma impressora primeiro.");
             var result = PrintSink.Test(config.PrinterName, config.PaperWidth);
-            MessageBox.Show(result, "PainelPizza Print Agent",
+            MessageBox.Show(result, "Local Print Agent",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)
@@ -159,7 +159,7 @@ public sealed class AgentApplicationContext : ApplicationContext
             if (exiting) return;
             statusItem.Text = text;
             tray.Icon = appIcon;
-            tray.Text = Truncate($"PainelPizza - {text}", 63);
+            tray.Text = Truncate($"Local Print Agent - {text}", 63);
         }, null);
     }
 
@@ -172,10 +172,11 @@ public sealed class AgentApplicationContext : ApplicationContext
             using var key = Registry.CurrentUser.OpenSubKey(
                 @"Software\Microsoft\Windows\CurrentVersion\Run", writable: true);
             if (key is null) return;
+            key.DeleteValue("PainelPizzaPrintAgent", throwOnMissingValue: false);
             if (config.StartWithWindows)
-                key.SetValue("PainelPizzaPrintAgent", $"\"{Application.ExecutablePath}\"");
+                key.SetValue("LocalPrintAgent", $"\"{Application.ExecutablePath}\"");
             else
-                key.DeleteValue("PainelPizzaPrintAgent", throwOnMissingValue: false);
+                key.DeleteValue("LocalPrintAgent", throwOnMissingValue: false);
         }
         catch (Exception ex)
         {

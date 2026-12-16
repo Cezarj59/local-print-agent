@@ -2,11 +2,11 @@ using System.Text;
 using System.Text.Json;
 using System.Security.Cryptography;
 
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 public sealed class AgentConfig
 {
-    public string ApiBaseUrl { get; set; } = "https://painelpizza.com.br/api";
+    public string ApiBaseUrl { get; set; } = "";
     public string DeviceToken { get; set; } = "";
     public string PrinterName { get; set; } = "";
     public int PaperWidth { get; set; } = 80;
@@ -18,14 +18,34 @@ public static class ConfigStore
 {
     public static readonly string Folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "PainelPizzaPrintAgent");
+        "LocalPrintAgent");
 
     public static string ConfigPath => Path.Combine(Folder, "config.json");
     public static string LogFolder => Path.Combine(Folder, "logs");
 
+    private static readonly string LegacyFolder = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "PainelPizzaPrintAgent");
+
+    private static void MigrateLegacyConfig()
+    {
+        try
+        {
+            var legacyPath = Path.Combine(LegacyFolder, "config.json");
+            if (File.Exists(ConfigPath) || !File.Exists(legacyPath)) return;
+            Directory.CreateDirectory(Folder);
+            File.Copy(legacyPath, ConfigPath);
+            Log.Info("Configuração migrada da versão anterior.");
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Falha ao migrar a configuração anterior", ex);
+        }
+    }
+
     private sealed class StoredConfig
     {
-        public string ApiBaseUrl { get; set; } = "https://painelpizza.com.br/api";
+        public string ApiBaseUrl { get; set; } = "";
         public string TokenProtected { get; set; } = "";
         public string PrinterName { get; set; } = "";
         public int PaperWidth { get; set; } = 80;
@@ -35,6 +55,7 @@ public static class ConfigStore
 
     public static AgentConfig Load()
     {
+        MigrateLegacyConfig();
         try
         {
             if (!File.Exists(ConfigPath)) return new AgentConfig();
@@ -42,7 +63,7 @@ public static class ConfigStore
             if (stored is null) return new AgentConfig();
             return new AgentConfig
             {
-                ApiBaseUrl = string.IsNullOrWhiteSpace(stored.ApiBaseUrl) ? "https://painelpizza.com.br/api" : stored.ApiBaseUrl,
+                ApiBaseUrl = string.IsNullOrWhiteSpace(stored.ApiBaseUrl) ? "" : stored.ApiBaseUrl,
                 DeviceToken = Unprotect(stored.TokenProtected),
                 PrinterName = stored.PrinterName ?? "",
                 PaperWidth = stored.PaperWidth is 58 or 80 ? stored.PaperWidth : 80,

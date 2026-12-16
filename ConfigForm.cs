@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Reflection;
 
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 public sealed class ConfigForm : Form
 {
@@ -12,7 +12,7 @@ public sealed class ConfigForm : Form
     {
         BorderStyle = BorderStyle.None,
         Font = new Font("Segoe UI", 9.5F),
-        PlaceholderText = "https://painelpizza.com.br/api",
+        PlaceholderText = "https://api.exemplo.com/api",
         AutoSize = false,
         Height = 24
     };
@@ -56,7 +56,7 @@ public sealed class ConfigForm : Form
     {
         Result = config;
 
-        Text = "PainelPizza — Agente de impressão";
+        Text = "Local Print Agent — Configuração";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
         ShowInTaskbar = true;
@@ -130,7 +130,7 @@ public sealed class ConfigForm : Form
 
         header.Controls.Add(new Label
         {
-            Text = "PAINELPIZZA",
+            Text = "IMPRESSÃO LOCAL",
             Font = new Font("Segoe UI", 7F, FontStyle.Bold),
             ForeColor = Color.FromArgb(251, 146, 60),
             BackColor = Color.Transparent,
@@ -139,7 +139,7 @@ public sealed class ConfigForm : Form
         });
         header.Controls.Add(new Label
         {
-            Text = "Agente de impressão",
+            Text = "Agente de impressão local",
             Font = new Font("Segoe UI", 15.5F, FontStyle.Bold),
             ForeColor = Color.White,
             BackColor = Color.Transparent,
@@ -178,7 +178,7 @@ public sealed class ConfigForm : Form
 
         Controls.Add(new Label
         {
-            Text = "Conexão com o PainelPizza",
+            Text = "Conexão com o seu sistema",
             Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
             ForeColor = Palette.Ink,
             BackColor = Color.Transparent,
@@ -187,7 +187,7 @@ public sealed class ConfigForm : Form
         });
         Controls.Add(new Label
         {
-            Text = "A URL e o token vêm do painel. O agente imprime somente os pedidos desta pizzaria.",
+            Text = "A URL e o token vêm do painel do seu sistema. O agente imprime somente os pedidos desta pizzaria.",
             Font = new Font("Segoe UI", 8.2F),
             ForeColor = Palette.Muted,
             BackColor = Color.Transparent,
@@ -397,7 +397,7 @@ public sealed class ConfigForm : Form
             var name = printer.SelectedItem?.ToString() ?? "";
             if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException("Escolha uma impressora.");
             var result = PrintSink.Test(name, SelectedPaper());
-            MessageBox.Show(result, "PainelPizza", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(result, "Local Print Agent", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)
         {
@@ -413,17 +413,17 @@ public sealed class ConfigForm : Form
         if (string.IsNullOrWhiteSpace(apiUrl.Text) || !Uri.TryCreate(apiUrl.Text.Trim(), UriKind.Absolute, out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
-            MessageBox.Show("Informe uma URL válida para a API.", "PainelPizza", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Informe uma URL válida para a API.", "Local Print Agent", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         if (string.IsNullOrWhiteSpace(token.Text))
         {
-            MessageBox.Show("Informe o token do agente.", "PainelPizza", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Informe o token do agente.", "Local Print Agent", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         if (string.IsNullOrWhiteSpace(printer.SelectedItem?.ToString()))
         {
-            MessageBox.Show("Selecione a impressora térmica.", "PainelPizza", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Selecione a impressora térmica.", "Local Print Agent", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 

@@ -2,8 +2,8 @@
   <parameters>
     <parameter name="version" required="true" />
   </parameters>
-  <pe-file path="Setup_PainelPizzaPrintAgent.exe"
-           product-name="PainelPizzaPrintAgent"
+  <pe-file path="Setup_LocalPrintAgent.exe"
+           product-name="the print servicePrintAgent"
            product-version="${version}">
     <authenticode-sign />
   </pe-file>

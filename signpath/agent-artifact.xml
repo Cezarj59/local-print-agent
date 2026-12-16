@@ -3,13 +3,13 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="PainelPizzaPrintAgent.exe"
-             product-name="PainelPizzaPrintAgent"
+    <pe-file path="LocalPrintAgent.exe"
+             product-name="the print servicePrintAgent"
              product-version="${version}">
       <authenticode-sign />
     </pe-file>
-    <pe-file path="PainelPizzaPrintAgent.dll"
-             product-name="PainelPizzaPrintAgent"
+    <pe-file path="LocalPrintAgent.dll"
+             product-name="the print servicePrintAgent"
              product-version="${version}">
       <authenticode-sign />
     </pe-file>

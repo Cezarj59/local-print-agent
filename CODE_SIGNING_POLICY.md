@@ -6,9 +6,9 @@ Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 
 This policy applies to the Windows binaries and installer built from this repository:
 
-- `PainelPizzaPrintAgent.exe`;
-- `PainelPizzaPrintAgent.dll` (when included);
-- `Setup_PainelPizzaPrintAgent.exe`.
+- `LocalPrintAgent.exe`;
+- `LocalPrintAgent.dll`;
+- `Setup_LocalPrintAgent.exe`.
 
 ## Build and signing process
 
@@ -20,15 +20,15 @@ This policy applies to the Windows binaries and installer built from this reposi
 6. The signed files and SHA-256 hashes are published in the GitHub Release.
 7. Every signing request is reviewed and approved by a project maintainer.
 
-The private key is held in SignPath's HSM and is never distributed in this repository or in the release artifacts.
+The private key is held in SignPath's HSM and is never distributed in this repository or in release artifacts.
 
 ## Verification
 
 Users can verify the signature with:
 
 ```powershell
-Get-AuthenticodeSignature .\PainelPizzaPrintAgent.exe
-Get-AuthenticodeSignature .\Setup_PainelPizzaPrintAgent.exe
+Get-AuthenticodeSignature .\LocalPrintAgent.exe
+Get-AuthenticodeSignature .\Setup_LocalPrintAgent.exe
 ```
 
 The expected signer is **SignPath Foundation**.

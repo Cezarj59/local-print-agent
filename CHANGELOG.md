@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0
+
+- renamed the project to Local Print Agent;
+- generic printer icon and neutral interface;
+- API URL is configured per installation instead of hardcoded;
+- configuration and token migration from the previous product name;
+- updated installer identity and signing artifacts.
+
+
+
 ## v1.2.2
 
 - fixed the close button background artifact;
@@ -17,7 +27,7 @@
 
 ## v1.2.0
 
-- modern configuration window with PainelPizza brand;
+- modern configuration window with local print agent brand;
 - custom multi-size application, tray and installer icon;
 - improved startup option and token UX;
 - public repository and SignPath signing workflow.
@@ -28,7 +38,7 @@
 - installer no longer forces the startup registry entry;
 - persistent device token protected with DPAPI;
 - simulation mode writing receipts to `print-output.txt`;
-- dedicated print-agent page in the PainelPizza panel;
+- dedicated print-agent page in the print panel;
 - installer and agent signing workflow prepared for SignPath Foundation.
 
 ## v1.1.0

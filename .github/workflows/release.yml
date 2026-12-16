@@ -73,14 +73,14 @@ jobs:
         run: |
           $iscc = Get-ChildItem 'C:\Program Files (x86)\Inno Setup*','C:\Program Files\Inno Setup*' -Filter ISCC.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $iscc) { throw 'ISCC.exe not found' }
-          & $iscc.FullName 'installer\PainelPizzaPrintAgent.iss'
+          & $iscc.FullName 'installer\Setup_LocalPrintAgent.iss'
 
       - name: Upload unsigned installer
         id: upload-installer
         uses: actions/upload-artifact@v4
         with:
           name: print-agent-installer-unsigned
-          path: dist/Setup_PainelPizzaPrintAgent.exe
+          path: dist/Setup_LocalPrintAgent.exe
           archive: false
 
       - name: Sign installer with SignPath Foundation
@@ -105,22 +105,22 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path final -Force | Out-Null
           if ('${{ vars.SIGNPATH_ENABLED }}' -eq 'true') {
-            Copy-Item 'dist-signed\Setup_PainelPizzaPrintAgent.exe' 'final\Setup_PainelPizzaPrintAgent.exe'
+            Copy-Item 'dist-signed\Setup_LocalPrintAgent.exe' 'final\Setup_LocalPrintAgent.exe'
           } else {
-            Copy-Item 'dist\Setup_PainelPizzaPrintAgent.exe' 'final\Setup_PainelPizzaPrintAgent.exe'
+            Copy-Item 'dist\Setup_LocalPrintAgent.exe' 'final\Setup_LocalPrintAgent.exe'
           }
-          (Get-FileHash 'final\Setup_PainelPizzaPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\SHA256.txt' -Encoding ascii
-          if (Test-Path 'publish\PainelPizzaPrintAgent.exe') {
-            (Get-FileHash 'publish\PainelPizzaPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\AGENT_SHA256.txt' -Encoding ascii
+          (Get-FileHash 'final\Setup_LocalPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\SHA256.txt' -Encoding ascii
+          if (Test-Path 'publish\LocalPrintAgent.exe') {
+            (Get-FileHash 'publish\LocalPrintAgent.exe' -Algorithm SHA256).Hash | Out-File 'final\AGENT_SHA256.txt' -Encoding ascii
           }
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            final/Setup_PainelPizzaPrintAgent.exe
+            final/Setup_LocalPrintAgent.exe
             final/SHA256.txt
             final/AGENT_SHA256.txt
-          name: PainelPizza Print Agent ${{ steps.version.outputs.version }}
+          name: Local Print Agent ${{ steps.version.outputs.version }}
           draft: false
           prerelease: false

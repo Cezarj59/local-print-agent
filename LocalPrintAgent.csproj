@@ -8,22 +8,22 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <Platforms>x64</Platforms>
-    <AssemblyName>PainelPizzaPrintAgent</AssemblyName>
-    <RootNamespace>PainelPizzaPrintAgent</RootNamespace>
+    <AssemblyName>LocalPrintAgent</AssemblyName>
+    <RootNamespace>LocalPrintAgent</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets\painelpizza.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\localprint-agent.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
 
-    <AssemblyTitle>PainelPizza Print Agent</AssemblyTitle>
-    <Product>PainelPizza Print Agent</Product>
-    <Company>PainelPizza</Company>
-    <Authors>PainelPizza</Authors>
-    <Copyright>Copyright © 2026 PainelPizza</Copyright>
-    <Description>Agente local de impressão de pedidos do PainelPizza.</Description>
-    <Version>1.2.2</Version>
-    <AssemblyVersion>1.2.2.0</AssemblyVersion>
-    <FileVersion>1.2.2.0</FileVersion>
-    <InformationalVersion>1.2.2</InformationalVersion>
+    <AssemblyTitle>Local Print Agent</AssemblyTitle>
+    <Product>Local Print Agent</Product>
+    <Company>Local Print Agent contributors</Company>
+    <Authors>Local Print Agent contributors</Authors>
+    <Copyright>Copyright © 2026 Local Print Agent contributors</Copyright>
+    <Description>Open-source local print agent for receipt printers.</Description>
+    <Version>1.3.0</Version>
+    <AssemblyVersion>1.3.0.0</AssemblyVersion>
+    <FileVersion>1.3.0.0</FileVersion>
+    <InformationalVersion>1.3.0</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
     <PublishSingleFile>false</PublishSingleFile>
@@ -33,7 +33,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Assets\painelpizza.ico" />
+    <EmbeddedResource Include="Assets\localprint-agent.ico" />
   </ItemGroup>
 
   <ItemGroup>

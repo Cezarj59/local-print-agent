@@ -2,7 +2,7 @@ using System.Drawing.Drawing2D;
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 internal static class Palette
 {
@@ -173,7 +173,7 @@ internal static class AppIcon
         try
         {
             var stream = Assembly.GetExecutingAssembly()
-                .GetManifestResourceStream("PainelPizzaPrintAgent.Assets.painelpizza.ico");
+                .GetManifestResourceStream("LocalPrintAgent.Assets.localprint-agent.ico");
             if (stream is not null)
                 return size > 0 ? new Icon(stream, new Size(size, size)) : new Icon(stream);
         }

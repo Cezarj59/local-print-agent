@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 
-namespace PainelPizzaPrintAgent;
+namespace LocalPrintAgent;
 
 public static class Log
 {
@@ -105,7 +105,7 @@ public static class PrintJobFormatter
         var total = Number("totalCents");
 
         sb.AppendLine("================================================");
-        sb.AppendLine("             PAINELPIZZA");
+        sb.AppendLine("                     PEDIDO");
         sb.AppendLine("================================================");
         sb.AppendLine($"Pedido: #{orderNumber}");
         sb.AppendLine($"Cliente: {customer}");
@@ -144,7 +144,7 @@ public static class PrintJobFormatter
     }
 
     public static string TestText() =>
-        "================================================\n             PAINELPIZZA\n================================================\n              TESTE DE IMPRESSAO\n\nSe este cupom saiu, o agente esta funcionando.\n\nImpressora configurada com sucesso.\n================================================\n";
+        "================================================\n             LOCAL PRINT AGENT\n================================================\n              TESTE DE IMPRESSAO\n\nSe este cupom saiu, o agente esta funcionando.\n\nImpressora configurada com sucesso.\n================================================\n";
 
     public static byte[] Test(int paperWidth)
     {
@@ -247,7 +247,7 @@ public static class RawPrinter
             throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Não foi possível abrir a impressora.");
         try
         {
-            var doc = new DOC_INFO_1 { pDocName = "PainelPizza", pDatatype = "RAW" };
+            var doc = new DOC_INFO_1 { pDocName = "Local Print Agent", pDatatype = "RAW" };
             if (StartDocPrinter(handle, 1, ref doc) == 0)
                 throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Não foi possível iniciar a impressão.");
             try
