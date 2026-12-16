@@ -3,7 +3,7 @@
 ;   iscc Setup_LocalPrintAgent.iss
 
 #define MyAppName "Local Print Agent"
-#define MyAppVersion "1.4.0"
+#define MyAppVersion "1.4.1"
 #define MyAppPublisher "Local Print Agent contributors"
 #define MyAppExeName "LocalPrintAgent.exe"
 
@@ -55,8 +55,8 @@ procedure StopAgents();
 var
   ResultCode: Integer;
 begin
-  Exec('taskkill.exe', '/IM LocalPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec('taskkill.exe', '/IM PainelPizzaPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM LocalPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM PainelPizzaPrintAgent.exe /F', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
 procedure MigrateLegacyConfig();
@@ -83,5 +83,7 @@ end;
 
 function InitializeUninstall(): Boolean;
 begin
+  // Encerra o agente antes que o desinstalador tente apagar o executável.
+  StopAgents();
   Result := True;
 end;
