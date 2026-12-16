@@ -1,4 +1,4 @@
-name: Release Windows Agent
+name: Release Local Print Agent
 
 on:
   push:

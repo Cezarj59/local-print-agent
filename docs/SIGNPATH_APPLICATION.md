@@ -4,17 +4,17 @@ This repository contains only the open-source Windows print agent. The print-que
 
 ## Before applying
 
-1. Rename the public GitHub repository to `local-print-agent`.
+1. Keep the public GitHub repository named `local-print-agent`.
 2. Push the generic source to `main`.
 3. Confirm the license is an OSI license. This repository uses MIT.
-4. Create a public release or tag, for example `v1.3.1`.
+4. Keep a public release available, for example `v1.3.2`.
 5. Make sure the README explains what the agent does, the API contract and how to build it.
 6. Keep `CODE_SIGNING_POLICY.md` linked from the README.
 7. Do not include application secrets, private keys, `.env`, backend code or proprietary libraries.
 
 ## GitHub repository settings
 
-- Enable branch protection for `main`.
+- Enable branch protection for `main` before the first signed release.
 - Require pull requests for changes.
 - Enable MFA for maintainers.
 - Restrict who can approve releases.
