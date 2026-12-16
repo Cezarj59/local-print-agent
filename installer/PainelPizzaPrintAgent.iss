@@ -3,7 +3,7 @@
 ;   iscc PainelPizzaPrintAgent.iss
 
 #define MyAppName "PainelPizza Print Agent"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.2.1"
 #define MyAppPublisher "PainelPizza"
 #define MyAppExeName "PainelPizzaPrintAgent.exe"
 

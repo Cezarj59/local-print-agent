@@ -22,7 +22,13 @@ public sealed class AgentApplicationContext : ApplicationContext
         uiContext = SynchronizationContext.Current;
 
         statusItem = new ToolStripMenuItem("Desconectado") { Enabled = false };
-        var menu = new ContextMenuStrip();
+        var menu = new ContextMenuStrip
+        {
+            Renderer = new ToolStripProfessionalRenderer(new ModernMenuColorTable()),
+            Font = new Font("Segoe UI", 9F),
+            ShowImageMargin = false,
+            Padding = new Padding(4)
+        };
         menu.Items.Add(statusItem);
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Configurar…", null, (_, _) => ShowConfig());

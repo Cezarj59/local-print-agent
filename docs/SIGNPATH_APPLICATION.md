@@ -7,7 +7,7 @@ This repository contains only the open-source Windows print agent. The PainelPiz
 1. Create a public GitHub repository, for example `painelpizza-print-agent`.
 2. Push this directory to `main`.
 3. Confirm the license is an OSI license. This repository uses MIT.
-4. Create a public release or tag, for example `v1.2.0`.
+4. Create a public release or tag, for example `v1.2.1`.
 5. Make sure the README explains what the agent does and how to build it.
 6. Keep `CODE_SIGNING_POLICY.md` linked from the README.
 7. Do not include application secrets, private keys, `.env`, backend code or proprietary libraries.
@@ -64,8 +64,8 @@ SIGNPATH_API_TOKEN=<token for a SignPath user with submitter permission>
 Then push a tag:
 
 ```powershell
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.2.1
+git push origin v1.2.1
 ```
 
 The workflow builds the agent, signs it, builds the Inno Setup installer from the signed agent, signs the installer, and publishes both hashes in the GitHub Release.

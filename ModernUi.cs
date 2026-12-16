@@ -182,3 +182,18 @@ internal static class AppIcon
         return Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application;
     }
 }
+
+internal sealed class ModernMenuColorTable : ProfessionalColorTable
+{
+    public override Color ToolStripDropDownBackground => Color.White;
+    public override Color MenuBorder => Palette.Border;
+    public override Color MenuItemSelected => Palette.AccentSoft;
+    public override Color MenuItemSelectedGradientBegin => Palette.AccentSoft;
+    public override Color MenuItemSelectedGradientEnd => Palette.AccentSoft;
+    public override Color MenuItemBorder => Color.Transparent;
+    public override Color ImageMarginGradientBegin => Color.White;
+    public override Color ImageMarginGradientMiddle => Color.White;
+    public override Color ImageMarginGradientEnd => Color.White;
+    public override Color SeparatorDark => Palette.BorderSoft;
+    public override Color SeparatorLight => Palette.BorderSoft;
+}

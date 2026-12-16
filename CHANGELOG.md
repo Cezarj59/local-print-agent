@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.1
+
+- styled tray menu;
+- refined configuration window and application icon;
+- agent 1.2.1 build.
+
+
 ## v1.2.0
 
 - modern configuration window with PainelPizza brand;
