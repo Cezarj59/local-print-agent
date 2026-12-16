@@ -83,6 +83,7 @@ internal sealed class ModernButton : Button
     public Color FillColor { get; set; } = Palette.Accent;
     public Color HoverColor { get; set; } = Palette.AccentDark;
     public Color PressedColor { get; set; } = Color.FromArgb(154, 52, 18);
+    public Color SurfaceColor { get; set; } = Palette.Cream;
     public Color TextColor { get; set; } = Color.White;
     public Color BorderColor { get; set; } = Color.Transparent;
     public Color DisabledFill { get; set; } = Color.FromArgb(220, 210, 198);
@@ -109,6 +110,12 @@ internal sealed class ModernButton : Button
     protected override void OnMouseDown(MouseEventArgs mevent) { pressed = true; Invalidate(); base.OnMouseDown(mevent); }
     protected override void OnMouseUp(MouseEventArgs mevent) { pressed = false; Invalidate(); base.OnMouseUp(mevent); }
     protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
+
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        using var brush = new SolidBrush(SurfaceColor);
+        e.Graphics.FillRectangle(brush, ClientRectangle);
+    }
 
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -139,12 +146,8 @@ internal sealed class HeaderPanel : Panel
 
     protected override void OnPaintBackground(PaintEventArgs e)
     {
-        using var brush = new LinearGradientBrush(ClientRectangle, Palette.Navy, Color.FromArgb(25, 61, 78), 0F);
+        using var brush = new SolidBrush(Palette.Navy);
         e.Graphics.FillRectangle(brush, ClientRectangle);
-        using var glow = new SolidBrush(Color.FromArgb(22, 249, 115, 22));
-        e.Graphics.FillEllipse(glow, Width - 180, -100, 260, 260);
-        using var line = new Pen(Color.FromArgb(45, 255, 255, 255), 1F);
-        e.Graphics.DrawLine(line, 0, Height - 1, Width, Height - 1);
     }
 }
 

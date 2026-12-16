@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.2
+
+- fixed the close button background artifact;
+- simplified the header, removing decorative glow;
+- initial focus moved to the token field;
+- agent version 1.2.2.
+
+
 ## v1.2.1
 
 - styled tray menu;

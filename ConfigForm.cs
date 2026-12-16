@@ -162,9 +162,10 @@ public sealed class ConfigForm : Form
             Font = new Font("Segoe UI", 16F, FontStyle.Regular),
             Location = new Point(590, 22),
             Size = new Size(30, 30),
-            FillColor = Color.FromArgb(29, 58, 74),
-            HoverColor = Color.FromArgb(51, 88, 108),
-            PressedColor = Color.FromArgb(17, 39, 53),
+            FillColor = Color.FromArgb(19, 45, 61),
+            HoverColor = Color.FromArgb(42, 79, 99),
+            PressedColor = Color.FromArgb(12, 30, 42),
+            SurfaceColor = Palette.Navy,
             TextColor = Color.White,
             CornerRadius = 15,
             TabStop = false
@@ -278,6 +279,7 @@ public sealed class ConfigForm : Form
             PressedColor = Color.FromArgb(253, 215, 181),
             TextColor = Palette.AccentDark,
             BorderColor = Color.FromArgb(232, 211, 186),
+            SurfaceColor = Palette.Cream,
             CornerRadius = 11,
             TabIndex = 6
         };
@@ -293,6 +295,7 @@ public sealed class ConfigForm : Form
             HoverColor = Color.FromArgb(233, 223, 211),
             PressedColor = Color.FromArgb(222, 208, 192),
             TextColor = Color.FromArgb(68, 64, 60),
+            SurfaceColor = Palette.Cream,
             CornerRadius = 11,
             DialogResult = DialogResult.Cancel,
             TabIndex = 7
@@ -304,6 +307,7 @@ public sealed class ConfigForm : Form
             Text = "Salvar e conectar",
             Location = new Point(464, 554),
             Size = new Size(144, 42),
+            SurfaceColor = Palette.Cream,
             TabIndex = 4
         };
         save.Click += (_, _) => Save();
@@ -332,11 +336,7 @@ public sealed class ConfigForm : Form
                 Close();
             }
         };
-        Shown += (_, _) =>
-        {
-            Control focusTarget = string.IsNullOrWhiteSpace(token.Text) ? token : printer;
-            focusTarget.Focus();
-        };
+        Shown += (_, _) => token.Focus();
 
         // Mantém a borda do campo com foco em destaque.
         AttachFocus(tokenInput, token);
